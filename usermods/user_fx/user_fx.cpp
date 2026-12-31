@@ -8,15 +8,15 @@ static void mode_static(void) {
 }
 #define FX_FALLBACK_STATIC { mode_static(); return; }
 
-// Симметричная отрисовка в 4 квадрантах
 static void drawSym(uint8_t x, uint8_t y, uint32_t color) {
   const int cols = SEG_W;
   const int rows = SEG_H;
   if (x >= cols / 2 || y >= rows / 2) return;
-  SEGMENT.setPixelColorXY(x, y, color);
-  SEGMENT.setPixelColorXY(cols - 1 - x, y, color);
-  SEGMENT.setPixelColorXY(x, rows - 1 - y, color);
-  SEGMENT.setPixelColorXY(cols - 1 - x, rows - 1 - y, color);
+  // Транспонирование: (x,y) -> (y,x), компенсирует ориентацию матрицы
+  SEGMENT.setPixelColorXY(y, x, color);
+  SEGMENT.setPixelColorXY(y, cols - 1 - x, color);
+  SEGMENT.setPixelColorXY(rows - 1 - y, x, color);
+  SEGMENT.setPixelColorXY(rows - 1 - y, cols - 1 - x, color);
 }
 
 // ============================================================================
